@@ -1,0 +1,361 @@
+@import "tailwindcss";
+
+/* ============================================================
+   DESIGN SYSTEM — "Nebula" 2026
+   Dark-first, aurora gradients, glass, electric accents.
+   ============================================================ */
+
+@theme {
+  /* Core palette — space-grade dark */
+  --color-bg: #05060f;
+  --color-bg-2: #0a0c1e;
+  --color-surface: rgba(255, 255, 255, 0.03);
+  --color-surface-2: rgba(255, 255, 255, 0.05);
+  --color-surface-3: rgba(255, 255, 255, 0.08);
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-strong: rgba(255, 255, 255, 0.14);
+  --color-text: #f1f3ff;
+  --color-text-muted: #9096c0;
+  --color-text-dim: #5f6592;
+
+  /* Accents — electric */
+  --color-accent: #7c7cff;
+  --color-accent-2: #c0a8ff;
+  --color-accent-cyan: #5ee6ff;
+  --color-accent-pink: #ff7ed4;
+  --color-accent-soft: rgba(124, 124, 255, 0.12);
+
+  --color-success: #34d399;
+  --color-warn: #fbbf24;
+  --color-danger: #fb7185;
+
+  --radius: 1rem;
+  --radius-lg: 1.5rem;
+  --radius-sm: 0.625rem;
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  /* Motion curves */
+  --ease-out-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Keyframes */
+  @keyframes aurora-drift {
+    0%,100% { transform: translate(0,0) scale(1); }
+    33%     { transform: translate(3%,-4%) scale(1.08); }
+    66%     { transform: translate(-4%,3%) scale(0.96); }
+  }
+  @keyframes aurora-drift-2 {
+    0%,100% { transform: translate(0,0) scale(1); }
+    50%     { transform: translate(-6%,5%) scale(1.1); }
+  }
+  @keyframes pulse-glow {
+    0%,100% { opacity: 0.6; }
+    50%     { opacity: 1; }
+  }
+  @keyframes float-slow {
+    0%,100% { transform: translateY(0); }
+    50%     { transform: translateY(-8px); }
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes shimmer-slide {
+    0%   { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+  @keyframes grid-fade {
+    0%,100% { opacity: 0.25; }
+    50%     { opacity: 0.4; }
+  }
+  @keyframes border-spin {
+    to { --angle: 360deg; }
+  }
+}
+
+:root {
+  --bg: var(--color-bg);
+  --bg-2: var(--color-bg-2);
+  --surface: var(--color-surface);
+  --surface-2: var(--color-surface-2);
+  --surface-3: var(--color-surface-3);
+  --border: var(--color-border);
+  --border-strong: var(--color-border-strong);
+  --text: var(--color-text);
+  --text-muted: var(--color-text-muted);
+  --text-dim: var(--color-text-dim);
+
+  --accent: var(--color-accent);
+  --accent-2: var(--color-accent-2);
+  --accent-cyan: var(--color-accent-cyan);
+  --accent-pink: var(--color-accent-pink);
+
+  --accent-grad: linear-gradient(135deg, #7c7cff 0%, #c0a8ff 50%, #ff7ed4 100%);
+  --accent-grad-cool: linear-gradient(135deg, #5ee6ff 0%, #7c7cff 100%);
+
+  --shadow-glow: 0 0 0 1px rgba(124,124,255,0.5), 0 8px 32px -8px rgba(124,124,255,0.6);
+  --shadow-soft: 0 8px 40px -16px rgba(0,0,0,0.5);
+  --shadow-lg: 0 24px 80px -20px rgba(0,0,0,0.7);
+}
+
+/* Light mode (optional override) */
+:root.light {
+  --bg: #f8f9ff;
+  --bg-2: #ffffff;
+  --surface: rgba(255,255,255,0.7);
+  --surface-2: rgba(0,0,0,0.03);
+  --surface-3: rgba(0,0,0,0.06);
+  --border: rgba(0,0,0,0.08);
+  --border-strong: rgba(0,0,0,0.14);
+  --text: #0a0c1e;
+  --text-muted: #4a5080;
+  --text-dim: #8a91b8;
+}
+
+/* =========================================================== */
+/*  Base                                                       */
+/* =========================================================== */
+
+* { border-color: var(--border); }
+
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-feature-settings: "ss01", "cv11";
+}
+
+body {
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.01em;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Ambient page gradient — always present, very subtle */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(124,124,255,0.18), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 85% 100%, rgba(255,126,212,0.12), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 10% 80%, rgba(94,230,255,0.10), transparent 60%);
+  pointer-events: none;
+}
+
+/* Grain overlay */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::selection { background: rgba(124,124,255,0.35); color: #fff; }
+
+/* =========================================================== */
+/*  Scrollbar                                                   */
+/* =========================================================== */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.08);
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(124,124,255,0.4);
+  background-clip: content-box;
+}
+
+/* =========================================================== */
+/*  Utilities                                                   */
+/* =========================================================== */
+
+.gradient-text {
+  background: var(--accent-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.gradient-text-cool {
+  background: var(--accent-grad-cool);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Glass card */
+.glass {
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,0.04) 0%,
+    rgba(255,255,255,0.015) 100%
+  );
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid var(--border);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255,255,255,0.06),
+    var(--shadow-soft);
+}
+
+.glass-strong {
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,0.06) 0%,
+    rgba(255,255,255,0.02) 100%
+  );
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid var(--border-strong);
+}
+
+/* Gradient border — animated conic */
+.gradient-border {
+  position: relative;
+  isolation: isolate;
+}
+.gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(124,124,255,0.6), rgba(255,126,212,0.4), rgba(94,230,255,0.5));
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-out-smooth);
+}
+.gradient-border:hover::before { opacity: 1; }
+
+/* Grid background */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, #000 40%, transparent 100%);
+}
+
+/* Dot grid */
+.bg-dots {
+  background-image: radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 40%, transparent 100%);
+}
+
+/* Aurora blob */
+.aurora {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  opacity: 0.55;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Shimmer skeleton */
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0.04) 0%,
+    rgba(255,255,255,0.12) 50%,
+    rgba(255,255,255,0.04) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer-slide 2.2s linear infinite;
+}
+
+/* =========================================================== */
+/*  Prose (lesson content rendered from HTML strings)           */
+/* =========================================================== */
+.lesson-prose {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--text);
+}
+.lesson-prose p { margin: 1em 0; }
+.lesson-prose p:first-child { margin-top: 0; }
+.lesson-prose h3, .lesson-prose h4 {
+  margin-top: 2em;
+  margin-bottom: 0.7em;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.lesson-prose h3 { font-size: 1.375rem; }
+.lesson-prose h4 { font-size: 1.1rem; color: var(--accent-2); }
+.lesson-prose ul, .lesson-prose ol { padding-left: 1.3rem; margin: 0.9em 0; }
+.lesson-prose li { margin: 0.4em 0; }
+.lesson-prose strong { color: var(--text); font-weight: 650; }
+.lesson-prose a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: rgba(124,124,255,0.4);
+  text-underline-offset: 3px;
+}
+.lesson-prose a:hover { text-decoration-color: var(--accent); }
+
+.lesson-prose code {
+  background: rgba(255,255,255,0.07);
+  padding: 0.15em 0.45em;
+  border-radius: 6px;
+  font-size: 0.88em;
+  font-family: var(--font-mono), monospace;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.lesson-prose .highlight-box {
+  background:
+    linear-gradient(135deg, rgba(124,124,255,0.12), rgba(255,126,212,0.08));
+  border: 1px solid rgba(124,124,255,0.25);
+  border-left: 3px solid var(--accent);
+  padding: 1.1rem 1.4rem;
+  border-radius: 14px;
+  margin: 1.5em 0;
+  backdrop-filter: blur(8px);
+}
+
+.lesson-prose table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 1.2em 0;
+  font-size: 0.95em;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.lesson-prose th, .lesson-prose td {
+  border-bottom: 1px solid var(--border);
+  padding: 0.75em 1em;
+  text-align: left;
+}
+.lesson-prose tr:last-child td { border-bottom: 0; }
+.lesson-prose th {
+  background: rgba(255,255,255,0.04);
+  font-weight: 600;
+  color: var(--text);
+  font-size: 0.85em;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
