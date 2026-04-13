@@ -33,7 +33,7 @@ export function Sidebar({ open, onClose }: Props) {
 
       <aside
         className={cn(
-          'glass-strong fixed inset-y-0 left-0 z-40 flex w-[260px] flex-col border-r transition-transform lg:sticky lg:top-[56px] lg:h-[calc(100dvh-56px)] lg:translate-x-0',
+          'glass-strong fixed inset-y-0 left-0 z-40 flex w-[260px] flex-col border-r transition-transform lg:sticky lg:top-15 lg:h-[calc(100dvh-3.75rem)] lg:translate-x-0',
           open ? 'translate-x-0' : '-translate-x-full'
         )}
       >

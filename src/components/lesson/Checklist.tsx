@@ -21,8 +21,8 @@ export function Checklist({
   const doneCount = items.filter((i) => checklistDone[i.key]).length;
 
   return (
-    <section className="glass mt-12 overflow-hidden rounded-2xl">
-      <div className="flex items-center justify-between border-b border-white/8 px-6 py-4">
+    <section className="glass mt-8 overflow-hidden rounded-xl sm:mt-12 sm:rounded-2xl">
+      <div className="flex items-center justify-between border-b border-white/8 px-4 py-3 sm:px-6 sm:py-4">
         <h3 className="flex items-center gap-2 text-lg font-semibold tracking-tight">
           <span className="text-xl">✅</span> Action Checklist
         </h3>

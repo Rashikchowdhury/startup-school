@@ -26,7 +26,7 @@ export function ModuleCard({ mod, index }: { mod: Module; index: number }) {
     >
       <Link
         href={`/module/${mod.id}`}
-        className="gradient-border glass relative block overflow-hidden rounded-2xl p-6 transition-transform duration-300 hover:-translate-y-1"
+        className="gradient-border glass relative block overflow-hidden rounded-xl p-4 transition-transform duration-300 hover:-translate-y-1 sm:rounded-2xl sm:p-6"
       >
         <motion.div
           className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
@@ -35,7 +35,7 @@ export function ModuleCard({ mod, index }: { mod: Module; index: number }) {
 
         <div className="relative">
           <div className="mb-4 flex items-start justify-between">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-2xl transition-all duration-300 group-hover:scale-110 group-hover:border-[var(--accent)]/50">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-xl transition-all duration-300 group-hover:scale-110 group-hover:border-[var(--accent)]/50 sm:h-12 sm:w-12 sm:text-2xl">
               {decodeEntities(mod.icon)}
             </div>
             <div className="font-mono text-xs tracking-wider text-[var(--text-dim)]">

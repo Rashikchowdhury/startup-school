@@ -10,13 +10,13 @@ export default function Home() {
 
       <FeatureGrid />
 
-      <section id="curriculum" className="relative mx-auto max-w-6xl px-5 pb-24 pt-12">
-        <div className="mb-10 flex items-end justify-between gap-4">
+      <section id="curriculum" className="relative mx-auto max-w-6xl px-4 pb-16 pt-8 sm:px-5 md:pb-24 md:pt-12">
+        <div className="mb-6 flex items-end justify-between gap-4 md:mb-10">
           <div>
-            <div className="mb-2 font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">
+            <div className="mb-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--accent)] sm:text-xs">
               {'// curriculum'}
             </div>
-            <h2 className="text-3xl font-semibold tracking-tight md:text-5xl">
+            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl md:text-5xl">
               Everything you need,
               <br />
               <span className="gradient-text">in the right order.</span>
@@ -28,7 +28,7 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 lg:gap-5">
           {MODULES.map((m, i) => (
             <ModuleCard key={m.id} mod={m} index={i} />
           ))}

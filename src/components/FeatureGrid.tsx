@@ -38,17 +38,17 @@ const features = [
 
 export function FeatureGrid() {
   return (
-    <section className="relative mx-auto max-w-6xl px-5 py-20">
-      <div className="mx-auto mb-14 max-w-2xl text-center">
-        <div className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">
+    <section className="relative mx-auto max-w-6xl px-4 py-12 sm:px-5 md:py-20">
+      <div className="mx-auto mb-8 max-w-2xl text-center md:mb-14">
+        <div className="mb-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--accent)] sm:mb-3 sm:text-xs">
           {'// why this course'}
         </div>
-        <h2 className="text-3xl font-semibold tracking-tight md:text-5xl">
+        <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl md:text-5xl">
           Learn by <span className="gradient-text">doing</span>, not just reading.
         </h2>
       </div>
 
-      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 lg:gap-5">
         {features.map((f, i) => {
           const Icon = f.icon;
           return (
@@ -58,7 +58,7 @@ export function FeatureGrid() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.6, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] }}
-              className="glass gradient-border group relative rounded-2xl p-6 transition-transform duration-300 hover:-translate-y-1"
+              className="glass gradient-border group relative rounded-xl p-5 transition-transform duration-300 hover:-translate-y-1 sm:rounded-2xl sm:p-6"
             >
               <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-[var(--accent)] transition-colors duration-300 group-hover:bg-[var(--accent)]/10 group-hover:text-[var(--accent-2)]">
                 <Icon size={20} strokeWidth={1.75} />

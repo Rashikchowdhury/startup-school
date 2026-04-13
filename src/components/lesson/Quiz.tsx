@@ -31,9 +31,9 @@ export function Quiz({ moduleId, quizzes }: { moduleId: number; quizzes: QuizTyp
   const restart = () => { setPicked(null); setIndex(0); setScore(0); };
 
   return (
-    <section className="glass mt-12 overflow-hidden rounded-2xl">
+    <section className="glass mt-8 overflow-hidden rounded-xl sm:mt-12 sm:rounded-2xl">
       {/* Section header */}
-      <div className="flex items-center justify-between border-b border-white/8 px-6 py-4">
+      <div className="flex items-center justify-between border-b border-white/8 px-4 py-3 sm:px-6 sm:py-4">
         <h3 className="flex items-center gap-2 text-lg font-semibold tracking-tight">
           <span className="text-xl">🧠</span> Quick Quiz
         </h3>
@@ -42,7 +42,7 @@ export function Quiz({ moduleId, quizzes }: { moduleId: number; quizzes: QuizTyp
         </span>
       </div>
 
-      <div className="px-6 py-5">
+      <div className="px-4 py-4 sm:px-6 sm:py-5">
         {showFinal ? (
           <motion.div
             key={`done-${moduleId}`}

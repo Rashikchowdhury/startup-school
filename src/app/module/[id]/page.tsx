@@ -41,14 +41,14 @@ export default async function ModulePage({
     mod.scenarioId != null ? SCENARIOS.find((s) => s.id === mod.scenarioId) : null;
 
   return (
-    <article className="mx-auto max-w-4xl px-5 py-10 md:py-14">
+    <article className="mx-auto max-w-4xl px-4 py-6 sm:px-5 sm:py-8 md:py-14">
       <ModuleHero mod={mod} />
 
       <LessonBody content={mod.content} />
 
       {moduleTools.length > 0 && (
-        <section className="mt-12">
-          <h3 className="mb-4 flex items-center gap-2 text-lg font-semibold tracking-tight">
+        <section className="mt-8 sm:mt-12">
+          <h3 className="mb-3 flex items-center gap-2 text-base font-semibold tracking-tight sm:mb-4 sm:text-lg">
             <span className="text-xl">🔧</span>
             Recommended Tools
           </h3>
@@ -67,14 +67,15 @@ export default async function ModulePage({
       <ModuleComplete moduleId={mod.id} />
 
       {/* Navigation */}
-      <nav className="mt-14 flex items-center justify-between border-t border-white/8 pt-8">
+      <nav className="mt-10 flex items-center justify-between gap-3 border-t border-white/8 pt-6 sm:mt-14 sm:pt-8">
         {prev ? (
           <Link
             href={`/module/${prev.id}`}
-            className="glass gradient-border group inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium text-[var(--text)] transition-transform duration-300 hover:-translate-x-0.5"
+            className="glass gradient-border group inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-medium text-[var(--text)] transition-transform duration-300 hover:-translate-x-0.5 sm:gap-2 sm:px-4 sm:py-2.5 sm:text-sm"
           >
-            <ArrowLeft size={15} className="transition-transform group-hover:-translate-x-0.5" />
-            {prev.title}
+            <ArrowLeft size={14} className="transition-transform group-hover:-translate-x-0.5" />
+            <span className="hidden sm:inline">{prev.title}</span>
+            <span className="sm:hidden">Previous</span>
           </Link>
         ) : (
           <span />
@@ -82,11 +83,12 @@ export default async function ModulePage({
         {next ? (
           <Link
             href={`/module/${next.id}`}
-            className="group inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-white shadow-[var(--shadow-glow)] transition-transform duration-300 hover:translate-x-0.5"
+            className="group inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold text-white shadow-[var(--shadow-glow)] transition-transform duration-300 hover:translate-x-0.5 sm:gap-2 sm:px-4 sm:py-2.5 sm:text-sm"
             style={{ background: 'var(--accent-grad)' }}
           >
-            {next.title}
-            <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
+            <span className="hidden sm:inline">{next.title}</span>
+            <span className="sm:hidden">Next</span>
+            <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
           </Link>
         ) : (
           <Link

@@ -10,7 +10,7 @@ export function ModuleComplete({ moduleId }: { moduleId: number }) {
   const isDone = completed.includes(moduleId);
 
   return (
-    <section className="mt-12">
+    <section className="mt-8 sm:mt-12">
       <AnimatePresence mode="wait">
         {isDone ? (
           <motion.div
@@ -33,7 +33,7 @@ export function ModuleComplete({ moduleId }: { moduleId: number }) {
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.98 }}
             onClick={() => complete(moduleId)}
-            className="flex w-full items-center justify-center gap-2.5 rounded-2xl px-6 py-4 text-base font-bold text-white shadow-[var(--shadow-glow)] transition-shadow"
+            className="flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-bold text-white shadow-[var(--shadow-glow)] transition-shadow sm:gap-2.5 sm:rounded-2xl sm:px-6 sm:py-4 sm:text-base"
             style={{ background: 'var(--accent-grad)' }}
           >
             <PartyPopper size={20} />

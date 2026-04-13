@@ -23,9 +23,9 @@ export function Scenario({ scenario }: { scenario: ScenarioType }) {
   };
 
   return (
-    <section className="glass mt-12 overflow-hidden rounded-2xl">
+    <section className="glass mt-8 overflow-hidden rounded-xl sm:mt-12 sm:rounded-2xl">
       <div
-        className="border-b border-white/8 px-6 py-4"
+        className="border-b border-white/8 px-4 py-3 sm:px-6 sm:py-4"
         style={{ background: 'linear-gradient(135deg, rgba(124,124,255,0.08), rgba(255,126,212,0.05))' }}
       >
         <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--accent)]">
@@ -33,7 +33,7 @@ export function Scenario({ scenario }: { scenario: ScenarioType }) {
         </div>
         <h3 className="mt-1 text-lg font-semibold tracking-tight">{scenario.title}</h3>
       </div>
-      <div className="px-6 py-5">
+      <div className="px-4 py-4 sm:px-6 sm:py-5">
         <p className="mb-5 leading-relaxed text-[var(--text)]">{scenario.prompt}</p>
 
         <div className="space-y-3">
